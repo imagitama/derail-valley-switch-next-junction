@@ -1,0 +1,9 @@
+{
+	"Id": "DerailValleySwitchNextJunction",
+	"Version": "1.0.0",
+	"DisplayName": "Switch Next Junction",
+	"Author": "Jared Williams",
+	"EntryMethod": "DerailValleySwitchNextJunction.Main.Load",
+	"ManagerVersion": "0.32.4",
+	"Repository": "https://raw.githubusercontent.com/imagitama/derail-valley-remember-switch-next-junction/main/repository.json"
+}
