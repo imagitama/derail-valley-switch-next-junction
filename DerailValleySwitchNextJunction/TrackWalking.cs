@@ -199,4 +199,52 @@ public static class TrackWalking
 
         return null;
     }
+
+    public static bool GetIsTrainBasicallyStopped(TrainCar trainCar)
+    {
+        return trainCar.GetAbsSpeed() < 0.5f;
+    }
+
+    public static Junction? GetNextUpcomingJunction(
+        TrainCar trainCar,
+        RailTrack currentTrack,
+        Vector3 velocity)
+    {
+        var isTrainStopped = GetIsTrainBasicallyStopped(trainCar);
+
+        var isForwardOnTrack =
+            isTrainStopped
+                ? TrackWalking.GetIsForwardsOnTrack(currentTrack, trainCar.transform)
+                : IsTravellingForward(
+                    velocity,
+                    currentTrack.curve.GetPointAt(0),
+                    currentTrack.curve.GetPointAt(1));
+
+        RailTrack iter = currentTrack;
+        bool direction = isForwardOnTrack;
+
+        var visited = new HashSet<RailTrack>();
+
+        while (iter != null && visited.Add(iter))
+        {
+            Junction j = direction ? iter.outJunction : iter.inJunction;
+
+            if (j != null)
+            {
+                bool isIncoming = j.inBranch.track == iter;
+
+                if (isIncoming)
+                    return j;
+            }
+
+            var next = iter.GetNextTrack(direction);
+            if (next == null)
+                break;
+
+            direction = next.GetDirectionFromPrev(iter);
+            iter = next;
+        }
+
+        return null;
+    }
 }

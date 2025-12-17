@@ -1,0 +1,33 @@
+using System.Collections.Generic;
+using System.Linq;
+using DV.UI;
+using DV.UIFramework;
+using DV.Utils;
+using UnityEngine;
+using UnityModManagerNet;
+
+namespace DerailValleySwitchNextJunction;
+
+public static class NotificationHelper
+{
+    private static UnityModManager.ModEntry.ModLogger Logger => Main.ModEntry.Logger;
+    public static NotificationManager NotificationManager => SingletonBehaviour<ACanvasController<CanvasController.ElementType>>.Instance.NotificationManager;
+    public static List<GameObject> notificationObjs = []; // note NotificationManager deletes these objects when hidden
+
+    static NotificationHelper()
+    {
+        CleanupHelper.Add(typeof(NotificationHelper), () =>
+        {
+            Logger.Log($"[NotificationHelper] Cleanup {notificationObjs.Count} notifications");
+            foreach (var obj in notificationObjs.ToList())
+                GameObject.Destroy(obj);
+        });
+    }
+
+    public static void ShowNotification(string message, string[]? locParams = null, float duration = 3f)
+    {
+        Logger.Log($"[NotificationHelper] Show notification '{message}' params={(locParams != null ? string.Join(",", locParams) : "none")}");
+        var obj = NotificationManager.ShowNotification(message, locParams, duration, localize: false, clearExisting: false);
+        notificationObjs.Add(obj);
+    }
+}

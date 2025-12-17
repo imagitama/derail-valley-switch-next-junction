@@ -20,7 +20,9 @@ public static class JunctionHelper
             return;
         }
 
-        var nextJunction = TrackWalking.GetNextJunction(car, closestTrack, car.rb.velocity);
+        var nextJunction = Main.settings.SwitchAnyJunction ?
+            TrackWalking.GetNextJunction(car, closestTrack, car.rb.velocity) :
+            TrackWalking.GetNextUpcomingJunction(car, closestTrack, car.rb.velocity);
 
         if (nextJunction == null)
         {
@@ -28,10 +30,26 @@ public static class JunctionHelper
             return;
         }
 
-        var oldSelectedBranch = nextJunction.selectedBranch;
+        var oldSelectedBranchIdx = nextJunction.selectedBranch;
 
         nextJunction.Switch(Junction.SwitchMode.REGULAR);
 
-        Logger.Log($"Switched junction={nextJunction} {oldSelectedBranch} => {nextJunction.selectedBranch}");
+        Logger.Log($"Switched junction={nextJunction} {oldSelectedBranchIdx} => {nextJunction.selectedBranch}");
+
+        if (Main.settings.NotificationDuration > 0)
+            NotificationHelper.ShowNotification(
+                $"Switched next junction to {GetLabelForJunctionSelectedBranch(nextJunction.selectedBranch)}",
+                duration: Main.settings.NotificationDuration
+            );
+    }
+
+    public static string GetLabelForJunctionSelectedBranch(byte branchIdx)
+    {
+        switch (branchIdx)
+        {
+            case 0: return "Left";
+            case 1: return "Right";
+            default: return "Unknown";
+        }
     }
 }
