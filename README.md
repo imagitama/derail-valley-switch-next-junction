@@ -4,15 +4,15 @@ A mod for the game [Derail Valley](https://store.steampowered.com/app/588030/Der
 
 ## Usage
 
-**You must add a binding for it to do anything!**
-
-Install the mod, open the mod settings and assign it a binding.
+Default binding is the "C" key. Change it in mod settings.
 
 If the train is moving in a direction it switches the next junction in that direction (so backwards is supported).
 
 If the train is barely moving it just switches the next junction in the direction your train is facing.
 
 ## Install
+
+**Dependency on [DerailValleyBindingHelper](https://github.com/imagitama/derail-valley-binding-helper) 1.1.0 or later**
 
 Download the zip and use Unity Mod Manager to install it.
 

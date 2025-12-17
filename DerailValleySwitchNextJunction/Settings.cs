@@ -16,7 +16,7 @@ public class Settings : UnityModManager.ModSettings, IDrawable
     private static UnityModManager.ModEntry.ModLogger Logger => Main.ModEntry.Logger;
     [Draw(Label = "Require game focus to switch")]
     public bool RequireGameFocus = true;
-    public BindingInfo PrimaryBinding = new BindingInfo("Switch Next Junction", Actions.SwitchNextJunction, KeyCode.Q)
+    public BindingInfo PrimaryBinding = new BindingInfo("Switch Next Junction", Actions.SwitchNextJunction, KeyCode.C)
     {
         Clearable = true,
         Removable = false
